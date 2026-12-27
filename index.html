@@ -620,7 +620,7 @@
 // /test/ (lokal, app/test/) oder ?kanal=test
 const KANAL = (window.MFLOG_KANAL) || (/\/(mf-)?test\//.test(location.pathname) || /[?&]kanal=test\b/.test(location.search) ? 'test' : 'app');
 const TEST = KANAL==='test';
-const APP_VERSION='1.0.30';
+const APP_VERSION='1.0.31';
 const STORE_KEY = TEST?'mflog-test-v1':'mflog-v1';
 const APP_NAME = TEST?'MF-Log Test':'MF-Log';
 document.title = APP_NAME;
@@ -738,7 +738,8 @@ const POS=[[1,'Rückenlage','supine'],[2,'Hooklying',''],[3,'Seitlage','side lyi
   [8,'Kniestand beidbeinig','tall kneeling'],[9,'Halber Kniestand','half kneeling; Modifikatoren: hinteres Knie erhöht, front side open, back side open'],
   [10,'Stand','standing, beidbeinig'],[11,'Ausfallschritt','split stance; Tiefe/Stagger als Modifikator, vom breiten Stagger bis zum tiefen 90/90-Boden'],
   [12,'Einbeinstand','single-leg; Marsch/Knieheben'],
-  [13,'Dynamisch','integrated: Bewegungen, die durch mehrere Positionen/Phasen laufen (Gehen, Rolling/Get-up, Squat über volle Range, Step-up, Skips, Sprünge, Richtungswechsel)']];
+  [13,'Dynamisch','integrated: Bewegungen, die durch mehrere Positionen/Phasen laufen (Gehen, Rolling/Get-up, Squat über volle Range, Step-up, Skips, Sprünge, Richtungswechsel)'],
+  [14,'Sitz','seated: aufrecht sitzend, auf Stuhl, Hocker oder Boden']]; // 1.0.31, Wunsch 27.12.2026; angehängt, damit gespeicherte Nummern gleich bleiben
 const posOf=n=>POS.find(x=>x[0]===n)||null;
 const posName=n=>{const x=posOf(n);return x?x[0]+' '+x[1]:''};
 const posOpts=(sel,leer)=>`<option value="">${leer}</option>`+POS.map(([n,l])=>`<option value="${n}"${sel===n?' selected':''}>${n} ${esc(l)}</option>`).join('');
